@@ -4,6 +4,7 @@ import fr.bookstore.catalog_service.author.dto.AuthorRequest;
 import fr.bookstore.catalog_service.author.dto.AuthorResponse;
 import fr.bookstore.catalog_service.author.exception.AuthorInUseException;
 import fr.bookstore.catalog_service.author.exception.AuthorNotFoundException;
+import fr.bookstore.catalog_service.category.Category;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -158,6 +159,18 @@ public class AuthorServiceTest {
     @Nested
     @DisplayName("delete")
     class Delete {
+
+        @Test
+        @DisplayName("Supprime l'auteur.")
+        void deleteExistingEntity() {
+            Author existing = new Author();
+            existing.setName("Albert Camus");
+            when(authorRepository.findById(99L)).thenReturn(Optional.of(existing));
+
+            authorService.delete(99L);
+
+            verify(authorRepository).delete(existing);
+        }
 
         @Test
         @DisplayName("Lève AuthorInUseException si l'auteur a des livres en ventes.")
