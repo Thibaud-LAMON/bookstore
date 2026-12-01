@@ -1,10 +1,7 @@
 package fr.bookstore.catalog_service.author;
 
-import fr.bookstore.catalog_service.author.dto.AuthorRequest;
-import fr.bookstore.catalog_service.author.dto.AuthorResponse;
-import fr.bookstore.catalog_service.author.exception.AuthorInUseException;
-import fr.bookstore.catalog_service.author.exception.AuthorNotFoundException;
-import fr.bookstore.catalog_service.category.Category;
+import fr.bookstore.catalog_service.author.dto.*;
+import fr.bookstore.catalog_service.author.exception.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

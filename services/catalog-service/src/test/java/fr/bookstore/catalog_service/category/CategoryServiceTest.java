@@ -1,10 +1,7 @@
 package fr.bookstore.catalog_service.category;
 
-import fr.bookstore.catalog_service.category.dto.CategoryRequest;
-import fr.bookstore.catalog_service.category.dto.CategoryResponse;
-import fr.bookstore.catalog_service.category.exception.CategoryInUseException;
-import fr.bookstore.catalog_service.category.exception.CategoryNameAlreadyExistsException;
-import fr.bookstore.catalog_service.category.exception.CategoryNotFoundException;
+import fr.bookstore.catalog_service.category.dto.*;
+import fr.bookstore.catalog_service.category.exception.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -132,6 +129,19 @@ public class CategoryServiceTest {
             assertThatThrownBy(() -> categoryService.update(99L, request))
                     .isInstanceOf(CategoryNameAlreadyExistsException.class)
                     .hasMessageContaining("essai");
+        }
+
+        @Test
+        @DisplayName("Accepte de conserver son propre nom (ou d'en changer la casse).")
+        void acceptsOwnName() {
+            Category existing = new Category();
+            existing.setName("roman");
+            when(categoryRepository.findById(99L)).thenReturn(Optional.of(existing));
+            when(categoryRepository.existsByNameIgnoreCaseAndIdNot("Roman", 99L)).thenReturn(false);
+
+            CategoryResponse response = categoryService.update(99L, new CategoryRequest("Roman"));
+
+            assertThat(response.name()).isEqualTo("Roman");
         }
     }
 
